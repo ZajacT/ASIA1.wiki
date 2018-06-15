@@ -1,4 +1,4 @@
-Witamy na wiki pakiety ASIA1. 
+**Witamy na wiki pakiety ASIA1! **
 
 Pakiet ASIA1 ma wspomagać uczelnie w przygotowywaniu sprawozdań z przebiegu procesu rekrutacji. System został zaprojektowany z myślą o uczelniach korzystających z systemu Internetowej Rejestracji Kandydatów (IRK).
 
