@@ -46,20 +46,20 @@ plik wygenerowany przez funkcję check_data - zbiór zawierający zagregowane da
 - LIM_C - limit przyjęć w rekrutacji dla cudzoziemców - suma wartości zmiennej limitC ze słownika kierunków IRK.
 - NREJ - liczba rejestracji - suma rejestracji na kierunek
 - NKAN - liczba kandydatów, którzy wnieśli opłatę - suma obserwacji z wartością 1 dla zmiennej "czy_opłacony" w pliku z rejestracjami.
-NZAK_0 - liczba osób niezakwalifikowanych ("0" w kolumnie "zakwalifikowany")
-NZAK_1 - liczba osób zakwalifikowanych ("1" w kolumnie "zakwalifikowany")
-NZAK_R - liczba osób na liście rezerwowej ("R" w kolumnie "zakwalifikowany")
-NZAK_BD - liczba osób z brakiem danych lub nieoczekiwanymi wartościami (innymi wartościami niż "0", "1" lub "R") w kolumnie "zakwalifikowany"
-NPRZ_0 - liczba osób nieprzyjętych ("0" w kolumnie "przyjety")
-NPRZ_1 - liczba osób przyjętych ("1" w kolumnie "przyjety")
-NPRZ_R - liczba osób na liście rezerwowej ("R" w kolumnie "przyjety")
-NPRZ_BD - liczba osób z brakiem danych lub nieoczekiwanymi wartościami (innymi wartościami niż "0", "1" lub "R") w kolumnie "przyjety"
-NPRZ_OBC_STYP - liczba osób przyjętych będących obcokrajowcami-stypendystami, które są uzyskały automatycznie maksymalny wynik rekrutacyjny (liczba osób przyjętych z wynikiem "100.00" lub "100,00", dla których zmienna studia w pliku egzaminu odpowiada kierunkowi, na który się rekrutują, a kolumna "egzamin" jest pusta)
-NBLPKT - liczba osób, dla których liczba punktów rekrutacyjnych jest ujemna
-NBLZAKKAN - liczba osób bez opłaconej rekrutacji, które zostały przyjęte
-NBLPRZZAK - liczba osób niezakwalifikowanych, które zostały przyjęte
-MINWYN - najniższy wynik rekrutacyjny (liczba punktów rekrutacyjnych) wśród osób zakwalifikowanych
-NBLZAKPKT - liczba osób z wynikiem rekrutacyjnym nie mniejszym niż MINWYN, z opłacą rekrutacją, ale niezakwalifikowanych.
+- NZAK_0 - liczba osób niezakwalifikowanych ("0" w kolumnie "zakwalifikowany")
+- NZAK_1 - liczba osób zakwalifikowanych ("1" w kolumnie "zakwalifikowany")
+- NZAK_R - liczba osób na liście rezerwowej ("R" w kolumnie "zakwalifikowany")
+- NZAK_BD - liczba osób z brakiem danych lub nieoczekiwanymi wartościami (innymi wartościami niż "0", "1" lub "R") w kolumnie "zakwalifikowany"
+- NPRZ_0 - liczba osób nieprzyjętych ("0" w kolumnie "przyjety")
+- NPRZ_1 - liczba osób przyjętych ("1" w kolumnie "przyjety")
+- NPRZ_R - liczba osób na liście rezerwowej ("R" w kolumnie "przyjety")
+- NPRZ_BD - liczba osób z brakiem danych lub nieoczekiwanymi wartościami (innymi wartościami niż "0", "1" lub "R") w kolumnie "przyjety"
+- NPRZ_OBC_STYP - liczba osób przyjętych będących obcokrajowcami-stypendystami, które są uzyskały automatycznie maksymalny wynik rekrutacyjny (liczba osób przyjętych z wynikiem "100.00" lub "100,00", dla których zmienna studia w pliku egzaminu odpowiada kierunkowi, na który się rekrutują, a kolumna "egzamin" jest pusta)
+- NBLPKT - liczba osób, dla których liczba punktów rekrutacyjnych jest ujemna
+- NBLZAKKAN - liczba osób bez opłaconej rekrutacji, które zostały przyjęte
+- NBLPRZZAK - liczba osób niezakwalifikowanych, które zostały przyjęte
+- MINWYN - najniższy wynik rekrutacyjny (liczba punktów rekrutacyjnych) wśród osób zakwalifikowanych
+- NBLZAKPKT - liczba osób z wynikiem rekrutacyjnym nie mniejszym niż MINWYN, z opłacą rekrutacją, ale niezakwalifikowanych.
 
 plik wygenerwoany przez funkcję foreigners - lista obcokrajowców biorących udział w rekrutacji na UW:
 - pesel - numer pesel lub inny unikalny identyfikator kandydata
