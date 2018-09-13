@@ -7,10 +7,10 @@ Pakiet ASIA ma wspomagać uczelnie w przygotowywaniu sprawozdań z przebiegu pro
 
 * [check_data()](https://github.com/ZajacT/ASIA1/wiki/check_data()) - Funkcja pozwalająca na bieżącą kontrolę danych wyeksportowanych z IRK 
 
-* foreginers() - Funkcja generująca listę rejestracji dokonanych przez obcokrajowców wraz z informacją o przebiegu rekrutacji# 
+* [foreginers()](https://github.com/ZajacT/ASIA1/wiki/foreginers()) - Funkcja generująca listę rejestracji dokonanych przez obcokrajowców wraz z informacją o przebiegu rekrutacji# 
 
 ## Przygotowania danych na stronę asia.edu.pl (i ewentualnych pogłębionych analiz procesu rekrutacji)
 
-* Prepare_regsitrations() - Funkcja pozwalająca na wstępną obróbkę danych wyeksportowanych z systemów IRK oraz USOS. Funkcja sprawdza spójność danych. Pozwala na wprowadzenie pewnych korekt lub zapisanie zbiorów ze wskazanymi błędami. W przypadku braku błędów w danych przygotowany zostanie zbiór danych indywidualnych dotyczących rejestracji i wyników rekrutacyjnych, które mogą zostać wykorzystane do przygotowania zestawień statystycznych.
+* [prepare_regsitrations()](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()) - Funkcja pozwalająca na wstępną obróbkę danych wyeksportowanych z systemów IRK oraz USOS. Funkcja sprawdza spójność danych. Pozwala na wprowadzenie pewnych korekt lub zapisanie zbiorów ze wskazanymi błędami. W przypadku braku błędów w danych przygotowany zostanie zbiór danych indywidualnych dotyczących rejestracji i wyników rekrutacyjnych, które mogą zostać wykorzystane do przygotowania zestawień statystycznych.
 
-* Admission_statistics() – Funkcja, która na podstawie danych indywidualnych generuje statystyki podsumowujące przebieg rekrutacji na poszczególne kierunki w formacie odpowiednim do publikacji na stronie asia.edu.pl. 
+* [admission_statistics()](https://github.com/ZajacT/ASIA1/wiki/admission_statistics()) – Funkcja, która na podstawie danych indywidualnych generuje statystyki podsumowujące przebieg rekrutacji na poszczególne kierunki w formacie odpowiednim do publikacji na stronie asia.edu.pl. 
