@@ -1,4 +1,4 @@
-**Check_data()**
+**check_data()**
 
 # Pliki wsadowe
 
