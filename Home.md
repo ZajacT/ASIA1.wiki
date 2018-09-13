@@ -9,3 +9,5 @@ Obecnie pakiet zawiera dwie grupy funkcji:
 
 
 Instrukcja obsługi pakietu znajduje się w pliku README.md. Dostępna jest także na [stronie głównej pakietu](https://github.com/ZajacT/ASIA1).
+
+Pakiet wymaga zainstalowania [programu R](https://www.r-project.org). Warto także zainstalować [programu R Studio](https://www.rstudio.com).
