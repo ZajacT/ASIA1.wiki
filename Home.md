@@ -6,3 +6,6 @@ Obecnie pakiet zawiera dwie grupy funkcji:
 * Funkcje służące do [kontroli poprawności danych](https://github.com/ZajacT/ASIA1/wiki/Kontrola-poprawności-danych-wprowadzanych-przez-komisje-rekrutacyjne-działające-w-jednostkach-dydaktycznych)  wprowadzanych przez komisje rekrutacyjne działające w jednostkach dydaktycznych:
 
 * Funkcje służące do [przygotowania](https://github.com/ZajacT/ASIA1/wiki/Przygotowanie-danych-na-stronę-asia.edu.pl) danych do publikacji na stronie [asia.edu.pl](http://asia.uw.edu.pl) (i ewentualnych pogłębionych analiz procesu rekrutacji)
+
+
+Instrukcja obsługi pakietu znajduje się w pliku README.md. Dostępna jest także na [stronie głównej pakietu](https://github.com/ZajacT/ASIA1).
