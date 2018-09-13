@@ -5,4 +5,4 @@ Pakiet ASIA ma wspomagać uczelnie w przygotowywaniu sprawozdań z przebiegu pro
 Obecnie pakiet zawiera dwie grupy funkcji:
 * Funkcje służące do [kontroli poprawności danych](https://github.com/ZajacT/ASIA1/wiki/Kontrola-poprawności-danych-wprowadzanych-przez-komisje-rekrutacyjne-działające-w-jednostkach-dydaktycznych)  wprowadzanych przez komisje rekrutacyjne działające w jednostkach dydaktycznych:
 
-* [Przygotowania](https://github.com/ZajacT/ASIA1/wiki/Przygotowanie-danych-na-stronę-asia.edu.pl) danych na stronę [asia.edu.pl](http://asia.uw.edu.pl) (i ewentualnych pogłębionych analiz procesu rekrutacji)
+* [Przygotowania](https://github.com/ZajacT/ASIA1/wiki/Przygotowanie-danych-na-stronę-asia.edu.pl) danych do publikacji na stronie [asia.edu.pl](http://asia.uw.edu.pl) (i ewentualnych pogłębionych analiz procesu rekrutacji)
