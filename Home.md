@@ -5,7 +5,7 @@ Pakiet ASIA ma wspomagać uczelnie w przygotowywaniu sprawozdań z przebiegu pro
 # Obecnie system zawiera funkcje służące do:
 ## Kontroli poprawności danych wprowadzanych przez komisje rekrutacyjne działające w jednostkach dydaktycznych:
 
-* check_data() - Funkcja pozwalająca na bieżącą kontrolę danych wyeksportowanych z IRK 
+* [check_data()](https://github.com/ZajacT/ASIA1/wiki/check_data()) - Funkcja pozwalająca na bieżącą kontrolę danych wyeksportowanych z IRK 
 
 * foreginers() - Funkcja generująca listę rejestracji dokonanych przez obcokrajowców wraz z informacją o przebiegu rekrutacji# 
 
