@@ -1,0 +1,5 @@
+## Przygotowania danych na stronę asia.edu.pl (i ewentualnych pogłębionych analiz procesu rekrutacji)
+
+* [prepare_regsitrations()](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()) - Funkcja pozwalająca na wstępną obróbkę danych wyeksportowanych z systemów IRK oraz USOS. Funkcja sprawdza spójność danych. Pozwala na wprowadzenie pewnych korekt lub zapisanie zbiorów ze wskazanymi błędami. W przypadku braku błędów w danych przygotowany zostanie zbiór danych indywidualnych dotyczących rejestracji i wyników rekrutacyjnych, które mogą zostać wykorzystane do przygotowania zestawień statystycznych.
+
+* [admission_statistics()](https://github.com/ZajacT/ASIA1/wiki/admission_statistics()) – Funkcja, która na podstawie danych indywidualnych generuje statystyki podsumowujące przebieg rekrutacji na poszczególne kierunki w formacie odpowiednim do publikacji na stronie asia.edu.pl. 
