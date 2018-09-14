@@ -168,3 +168,13 @@ Przyjęte rozwiązania pozwala zatem prowadzić zarówno analizy dotyczące licz
 
 ## Zapisanie zbioru
 Zbiór zostanie zapisany we wskazanym pliku.
+
+# Plik wynikowy
+Wiersze odpowiadają kandydatowi ubiegającemu się o przyjęcie na program studiów. Liczba wierszy, w których występuje kandydat, odpowiada liczbie kierunków, na które próbował się dostać. 
+Plik zawiera następujące kolumny:
+* pesel
+* studia – kod studiów z uwzględnieniem ewentualnych przekodowań
+* rej – liczba rejestracji – ile razy została dokonana opłata. Dla pojedynczego pierwotnego kodu IRK nie może być większa niż 1. Jeśli kody zostały zmienione, np. kody odpowiadające różnym turom rekrutacji zostały połączone w jeden kod lub kilka kierunków traktowanych ma być jako jeden, możliwe staje się dokonanie więcej niż jednej rejestracji.
+* zak – liczba zakwalifikowań – ile razy kandydat został zakwalifikowany
+* prz – liczba przyjęć – ile razy kandydat został przyjęty
+* pkt - wynik rekrutacyjny (punkty rekrutacyjne). Jeśli kandydat ma kilka wyników, np. z powodu udziału w kilku turach rekrutacji, które zostały połączone w jeden program na potrzeby analiz, to zapisywany jest najwyższy uzyskany wynik. 
