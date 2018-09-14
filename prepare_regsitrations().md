@@ -34,11 +34,69 @@ Podanie ścieżki do niektórych plików oznacza wybór trybu działania funkcji
 
 # Pliki wsadowe - wymagane zmienne
 
-* registrations - ścieżka do pliku csv lub xlsx z danymi o rejestracjach
-* scores - ścieżka do pliku csv lub xlsx z danymi o wynikach (punktach) rekrutacyjnych
-* recRegistrations - ścieżka do pliku csv lub xlsx ze słownikiem kierunków w danych IRK potrzebnym do zmiany kodów studiów w pliku IRK
-* usosAdmission - ścieżka do pliku csv lub xlsx z danymi z USOS o przyjęciach
-* recUsos - ścieżka do pliku csv lub xlsx ze słownikiem kierunków w danych USOS
+### registrations - plik z danymi o rejestracjach
+- pesel - numer pesel lub inny unikalny identyfikator kandydata
+- studia - kod kierunku studiów, na który kandydat się rekrutuje
+- czy_oplacony - informacja, czy kandydat wniósł opłatę. Watość 1 oznacza wniesienie opłaty. Najlepiej jeśli w pliku pozostaną tylko osoby z opłaconą rekrutacją. 
+- zakwalifikowany - informacja o zakwalifikowaniu na studia - po zakończonej rekrutacji powinny występować tylko kody 0 - niezakwalifikowany, 1 - zakwalifikowany. W wypadku niepodjęcia studiów przez zakwalifikowanego kandydata wartość zmiennej powinna pozostać 1.  
+- przyjety - informacja o przyjęciu na studia - po zakończonej rekrutacji powinny występować tylko kody 0 - nieprzyjęty, 1 - zakwalifikowany.
+
+Plik z zestawem zmiennych można pobrać z systemu IRK.
+
+### scores - plik z danymi o wynikach (punktach) rekrutacyjnych
+- pesel - numer pesel lub inny unikalny identyfikator kandydata
+- studia - kod kierunku studiów, na który kandydat się rekrutuje (ten sam co w pliku registrations)
+- wynik - liczba uzyskanych punktów rekrutacyjnych. Nie powinny występować wartości ujemne. 
+Nie powinna zdarzać się sytuacja, że istnieje niezakwalifikowany kandydat o liczbie punktów wyższej niż ostatni z zakwalifikowanych kandydatów. 
+
+Plik z zestawem zmiennych można pobrać z systemu IRK.
+
+### recRegistrations - plik ze słownikiem kierunków w danych IRK potrzebnym do zmiany kodów studiów w pliku IRK
+- studia - oryginalny kod kierunku studiów
+- studia_rec - stworzony przez użytkownika kod kierunku studiów, który ma być używany w analizach
+W słowniku w kolumnie studia powinny występować wszystkie kody, jakie występują w pliku z rejestracjami i punktami rekrutacyjnymi. 
+Jeśli użytkownik chce analizować łącznie kilka kodów z kolumny studia, to musi im nadać jeden kod w kolumnie studia_rec. Przykładowo, jeśli każda tura rekrutacji na studia ma osobny kod (1 tura - S1-KTS, 2 tura - S1-KTS-II), to obu należy nadać taki sam kod w kolumnie studia_rec, np. S1-KTS.
+
+**studia**|**studia_rec**
+:-----:|:-----:
+S1-STA|S1-STA
+S1-KTS|S1-KTS
+S1-KTS-II|S1-KTS
+S1-KTS-III|S1-KTS
+S1-KTS-C|S1-KTS
+
+Plik musi zostać stworzony przez użytkownika.
+
+### usosAdmission - plik z danymi z USOS o przyjęciach
+- pesel - numer pesel lub inny unikalny identyfikator kandydata
+- program - kod USOS programu studiów, na który student został przyjęty
+- etap - kod USOS etapu studiów, na który student został przyjęty (etap służy do identyfikacji specjalizacji w ramach programów studiów). 
+
+Plik z zestawem zmiennych można pobrać z systemu USOS.
+
+### recUsos - plik ze słownikiem kierunków w danych USOS
+- program - oryginalny kod USOS programu studiów
+- etap - oryginalny kod USOS etapu studiów
+- studia_rec - stworzony przez użytkownika kod programu, który ma być używany w analizach
+
+Wszystkie kombinacje kodów programów i etapów występujące w pliku usosAdmission powinny znaleźć się także w pliku recUsos. Kombinacje, dla których nie został stworzony nowy kod, nie zostaną uwzględnione przy łączeniu danych IRK i USOS. 
+Nowe kody zapisane w kolumnie studia_rec muszą odpowiadać kodom nadanym kierunkom w danych IRK. 
+
+**program**|**etap**|**studia_rec**
+:-----:|:-----:|:-----:
+S1-STA|STA|S1-STA
+S1-WDS|WDS|S1-WDS
+SJ-TRW|TRW|SJ-TRW
+S1-EPC|EPC|S1-EPC
+S1-KTS|KTS|S1-KTS
+S1-KTS|KTS1|S1-KTS
+S2-MET|MBI|S2-MBI
+S2-MET|MBJ|S2-MBJ
+NW2-FIL|FIL|NW2-FIL
+S2-EKO1|EKO1|S2-EKO
+S2-EKO2|EKO2|S2-EKO
+
+Plik musi zostać stworzony przez użytkownika.
 
 # Opis działania funkcji
 ## Wczytywanie i sprawdzanie danych o rejestracjach:
