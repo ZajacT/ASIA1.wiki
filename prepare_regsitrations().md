@@ -107,3 +107,6 @@ Przyjęte rozwiązania pozwala zatem prowadzić zarówno analizy dotyczące licz
 * Jeśli mają być wykorzystane dane z USOS, to program zamieni kody programów w pliku z danymi USOS. Pojawi się przy tym komunikat o liczbie wierszy nieposiadających odpowiednika w słowniku. Duża liczba wierszy bez odpowiednika w słowniku powinna być sygnałem do skontrolowania słownika.
 * Następnie program zlicza dla każdej kombinacji pesela i kodu programu studiów w danych USOS liczbę przyjęć. Możliwe jest bowiem, że kandydat został przyjęty na dwa różne programy studiów, które z różnych względów użytkownik chce traktować jako jeden program.
 * Informacje o przyjęciu pochodzące z USOS zastąpią informacje o przyjęciu pochodzące z IRK (zmienna 'prz'), przy czym informacja o przyjęciu z USOS zostanie zastąpiona wartością 0, jeśli na danym kierunku kandydat nie został zakwalifikowany ani razu (zak = 0).  
+
+## Zapisanie zbioru
+Zbiór zostanie zapisany we wskazanym pliku.
