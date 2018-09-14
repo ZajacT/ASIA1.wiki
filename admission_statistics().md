@@ -1,1 +1,1 @@
-admission_statistics()
+Funkcja na podstawie danych indywidualnych o rekrutacjach, danych o wynikach maturalnych oraz o limitach przyjęć przygotowuje 
