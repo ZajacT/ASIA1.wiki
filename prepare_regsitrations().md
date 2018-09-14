@@ -2,7 +2,7 @@ Funkcja wczytuje kolejne pliki z danymi. Następnie sprawdzana jest poprawność
 
 [Parametry funkcji](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#parametry-funkcji)
 
-[Pliki wsadowe - wymagane zmienne](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#Pliki-wsadowe---wymagane-zmienne)
+[Pliki wsadowe - wymagane zmienne](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#pliki-wsadowe---wymagane-zmienne)
 
 [Opis działania funkcji](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#opis-działania-funkcji)
 
