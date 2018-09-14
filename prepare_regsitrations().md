@@ -4,9 +4,9 @@ Funkcja wczytuje kolejne pliki z danymi. Następnie sprawdzana jest poprawność
 
 [Pliki wsadowe - wymagane zmienne](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#Pliki-wsadowe---wymagane-zmienne)
 
-[Opis działania funkcji](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#Opis-działania-funkcji)
+[Opis działania funkcji](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#opis-działania-funkcji)
 
-[Plik wynikowy](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#Plik_wynikowy)
+[Plik wynikowy](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#plik-wynikowy)
 
 # Parametry funkcji
 
