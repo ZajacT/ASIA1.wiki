@@ -10,7 +10,7 @@ Parametry funkcji to:
 * (opcjonalnie) usosAdmission - ścieżka do pliku csv lub xlsx z danymi z USOS o przyjęciach
 * (opcjonalnie) recUsos - ścieżka do pliku csv lub xlsx ze słownikiem kierunków w danych USOS
 
-Przykładowe wywołanie funkcji z podaniem wszystkich parametrów:
+Przykładowe wywołanie funkcji z podaniem wszystkich parametrów (wszystkie pliki znajdują się katalogu roboczym):
 
 `prepare_registrations(registrations = "pr_zapisy.xlsx",
                       scores = "pr_wyniki.xlsx",
@@ -88,18 +88,22 @@ Wskazanie ścieżki do pliku ze słownikiem kierunków w danych USOS (recUsos) p
 Wykorzystanie danych USOS oznacza, że konieczne będzie także przekodowanie programów studiów w IRK i wskazanie pliku z odpowiednim słownikiem.
 * Wybór czy kody IRK mają być zmienione
 Jeśli użytkownik nie zdecydował się na korzystanie z danych USOS (patrz poprzedni punkt) i nie wskazał wywołując funkcję słownika potrzebnego do zmiany kodów IRK (recRegistrations), to program spyta czy mają być zmienione kody programów studiów. Użytkownik może wybrać:
-1. „Nie” 
+1. „Nie” - zostaną użyte oryginalne kody występujące w zbiorze
 2. „Tak (konieczne będzie wczytanie pliku ze słownikiem" – wtedy program poprosi o wskazanie pliku ze słownikiem.
-## Tworzenie zbioru wynikowego 
-7.	Jeśli mają być wykorzystane dane z USOS, to program:
-a.	Zamieni kody programów w pliku z danymi USOS. Pojawi się przy tym komunikat o liczbie wierszy nieposiadających odpowiednika w słowniku. Duża liczba wierszy bez odpowiednika w słowniku powinna być sygnałem do skontrolowania słownika.
-b.	Zamieni kody programów w pliku z danymi IRK. Pojawi się przy tym komunikat o liczbie wierszy nieposiadających odpowiednika w słowniku. Duża liczba wierszy bez odpowiednika w słowniku powinna być sygnałem do skontrolowania słownika.
-c.	Zliczy dla każdej kombinacji pesela i kodu programu w danych USOS liczbę przyjęć. Możliwe jest bowiem, że kandydat został przyjęty na dwa programy studiów, które zostały połączone w jeden w skutek przekodowania.
-d.	Zastąpi dane o przyjęciach wyeksportowane z IRK danymi wyeksportowanymi z USOS i obrobionymi we wcześniejszych krokach.
-e.	Jeśli nie mają być wykorzystane dane z USOS, ale mają zostać zmienione (np. zgrupowane) kierunki w IRK, to program zamieni kody programów w pliku z danymi IRK na kody podane w słowniku (recRegistrations). Pojawi się przy tym komunikat o liczbie wierszy nieposiadających odpowiednika w słowniku. Duża liczba wierszy bez odpowiednika w słowniku powinna być sygnałem do skontrolowania słownika.
-8.	Program przygotowuje przetworzone dane indywidualne. Wiersz odpowiada osobie ubiegającej się o przyjęcie na kierunek studiów. Wygenerowane zostaną następujące kolumny:
-a.	pesel
-b.	studia – kod studiów z uwzględnieniem ewentualnych przekodowań
-c.	rej – liczba rejestracji – ile razy została dokonana opłata. Dla pojedynczego pierwotnego kodu IRK nie może być większa niż 1. Jeśli kody zostały zmienione, np. kody odpowiadające różnym turom rekrutacji zostały połączone w jeden kod lub kilka kierunków traktowanych ma być jako jeden, możliwe staje się dokonanie więcej niż jednej rejestracji.
-d.	Zak – liczba zakwalifikowań – ile razy kandydat został zakwalifikowany
-e.	Prz – liczba przyjęć – ile razy kandydat został przyjęty
+## Zmiana kodów IRK
+Jeśli użytkownik zdecydował się na zmianę kodów IRK lub chce użyć danych z USOS, to program wykorzysta plik ze słownikiem kodów IRK (recRegistrations) do zmiany kodów programów studiów. Pojawi się przy tym komunikat o liczbie wierszy nieposiadających odpowiednika w słowniku. Duża liczba wierszy bez odpowiednika w słowniku powinna być sygnałem, że warto sprawdzić kompletność słownika.
+## Wyliczanie wartości zmiennych na podstawie danych IRK
+Program przygotowuje przetworzone dane indywidualne. Wiersz odpowiada osobie ubiegającej się o przyjęcie na kierunek/program studiów. Wygenerowane zostaną następujące kolumny:
+* pesel
+* studia – kod studiów z uwzględnieniem ewentualnych przekodowań
+* rej – liczba rejestracji – ile razy została dokonana opłata. Dla pojedynczego pierwotnego kodu IRK nie może być większa niż 1. Jeśli kody zostały zmienione, np. kody odpowiadające różnym turom rekrutacji zostały połączone w jeden kod lub kilka kierunków traktowanych ma być jako jeden, możliwe staje się dokonanie więcej niż jednej rejestracji.
+* zak – liczba zakwalifikowań – ile razy kandydat został zakwalifikowany
+* prz – liczba przyjęć – ile razy kandydat został przyjęty
+* pkt - wynik rekrutacyjny (punkty rekrutacyjne). Jeśli kandydat ma kilka wyników, np. z powodu udziału w kilku turach rekrutacji, które zostały połączone w jeden program na potrzeby analiz, to zapisywany jest najwyższy uzyskany wynik. 
+
+Przyjęte rozwiązania pozwala zatem prowadzić zarówno analizy dotyczące liczby kandydatów jak i liczby procesów administracyjnych. 
+
+## Wyliczanie wartości na podstawie danych USOS
+* Jeśli mają być wykorzystane dane z USOS, to program zamieni kody programów w pliku z danymi USOS. Pojawi się przy tym komunikat o liczbie wierszy nieposiadających odpowiednika w słowniku. Duża liczba wierszy bez odpowiednika w słowniku powinna być sygnałem do skontrolowania słownika.
+* Następnie program zlicza dla każdej kombinacji pesela i kodu programu studiów w danych USOS liczbę przyjęć. Możliwe jest bowiem, że kandydat został przyjęty na dwa różne programy studiów, które z różnych względów użytkownik chce traktować jako jeden program.
+* Informacje o przyjęciu pochodzące z USOS zastąpią informacje o przyjęciu pochodzące z IRK (zmienna 'prz'), przy czym informacja o przyjęciu z USOS zostanie zastąpiona wartością 0, jeśli na danym kierunku kandydat nie został zakwalifikowany ani razu (zak = 0).  
