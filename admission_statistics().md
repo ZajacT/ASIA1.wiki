@@ -12,7 +12,7 @@ Funkcja zawiera pewne mechanizmy kontrolujące jakość danych. W celu sprawdzen
 # Parametry funkcji
 
 Parametry funkcji to:
-* groupingVariable - nazwa kolumny zawierającej kody kierunków studiów w pliku z rejestracjami. Domyślnie jest to kolumna "studia". 
+* groupingVariable - nazwa kolumny zawierającej kody kierunków studiów w pliku z rejestracjami. Domyślnie jest to kolumna "studia". Dzięki temu możliwe jest podanie w zbiorach kilku zmiennych grupujących i wybranie, która ma być użyta w danym momencie.
 * registrations - ścieżka do pliku csv lub xlsx z danymi o rejestracjach w tym o punktach rekrutacyjnych.
 * exams - ścieżka do pliku csv lub xlsx z danymi o wynikach egzaminów maturalnych.
 * output - ścieżka do pliku w którym mają być zapisane wyniki (plik musi istnieć, zostanie nadpisany)
@@ -60,6 +60,57 @@ Struktura pliku odpowiada strukturze pliku, który można pobrać z systemu IRK.
 ### limits - plik z danymi o limitach przyjęć
 - zmienna wskazująca kod kierunku studiów, na który kandydat się rekrutuje - domyślnie "studia". 
 - limitog - limit przyjęć ogółem. Dopuszczalne wartości: od 0 do 10000.
-- limitp - limit przyjęć w rekrutacji dla obywateli polskich. Dopuszczalne wartości: od 0 do 10000.
-- limitc - limit przyjęć w rekrutacji dla obcokrajowców. Dopuszczalne wartości: od 0 do 10000.
+- (opcjonalnie) limitp - limit przyjęć w rekrutacji dla obywateli polskich. Dopuszczalne wartości: od 0 do 10000.
+- (opcjonalnie) limitc - limit przyjęć w rekrutacji dla obcokrajowców. Dopuszczalne wartości: od 0 do 10000.
 - maxpkt - maksymalna możliwa do osiągnięcia liczba punktów rekrutacyjnych. Nie może być ujemna.
+
+# Opis działania funkcji
+## Wczytywanie danych
+Dane są wczytywane, sprawdzane są listy zmiennych oraz czy zmienne przyjmują dopuszczalne wartości. 
+W przypadku wykrycia nieprawidłowości program wyświetli ostrzeżenie i spyta użytkownika, czy obliczenia mają być kontynuowane.
+## Obliczanie podstawowych statystyk dla kierunków
+* Ustalenie czy na danym kierunku liczba osób przyjętych ze znanym wynikiem rekrutacyjnym wynosi przynajmniej 10. Jeśli jest mniejsza, to program nie poda wartości statystyk (średniej itp.) liczby punktów rekrutacyjnych. 
+* Obliczenie liczby kandydatów - zliczenie osób, które dokonały choć jednej rejestracji na dany kierunek
+* Obliczanie liczby zakwalifikowanych - zliczanie osób, które choć raz zakwalifikowały się na dany kierunek
+* Obliczanie liczby przyjętych - zliczanie osób, które choć raz zostały przyjęte na dany kierunek
+* Obliczanie liczby osób przyjętych, dla których jest znana liczba punktów rekrutacyjnych
+* Obliczanie wartości 1 decyla, 1 kwartyla, 3 kwartyla i 9 decyla i średniej liczby punktów rekrutacyjnych
+## Obliczanie statystyk wyników maturalnych osób przyjętych
+* Usunięcie danych dotyczących egzaminów o nazwie niezaczynającej się od "M_".
+* Ustalenie które przedmioty (każdy poziom traktowany jest osobno) były zdawane przynajmniej przez 10 osób spośród przyjętych na dany kierunek. Jeśli liczba zdających jest mniejsza niż 10, to program nie poda statystyk dla danego przedmiotu. 
+* Obliczenie liczby osób przyjętych zdających dany przedmiot i odsetka jaki te osoby stanowią wśród ogółu przyjętych.
+* Obliczenie średniej, 1 decyla, 1 kwartyla, 3 kwartyla i 9 decyla wyników z poszczególnych egzaminów wśród przyjętych na dany kierunek. Uwzględniane są tylko osoby, które zdawały określony przedmiot. Wyniki są zaokrąglane do liczb całkowitych. 
+## Dopisywanie danych o limitach 
+* Jeśli zmienna grupująca (groupingVariable) nie przyjmuje unikalnych wartości w pliku o limitach, to poszczególne limity dla danego kodu studiów zostaną zsumowane, a MAXPKT przyjmie wartość równą najwyższej obserwowanej dla danego kodu. 
+* Dołączanie informacji o limitach do pliku z danymi na temat kierunków.
+## Wyliczanie wskaźników selekcyjności:
+* liczby kandydatów na miejsce - liczba kandydatów / limit ogółem
+* odsetka zakwalifikowanych kandydatów - liczba zakwalifikowanych / liczba kandydatów
+* odsetka przyjętych wśród zakwalifikowanych - liczba przyjętych / liczba zakwalifikowanych 
+
+# Plik wynikowy
+Wiersze odpowiadają kierunkom studiów (tak jak zostały zdefiniowane w zmiennej gruopingVariable przez użytkownika). 
+
+* studia - kod kierunku studiów
+* LIM_OG - limit przyjęć
+* LIM_P - limit przyjęć w rekrutacji dla obywateli polskich
+LIM_C - limit przyjęć w rekrutacji dla cudzoziemców 
+MAXPKT - maksymalna możliwa do osiągnięcia liczba punktów rekrutacyjnych.
+NREJ - liczba kandydatów
+NZAK - liczba zakwalifikowanych
+NPRZ - liczba przyjętych
+PRZ_PKT_NNa - liczba przyjętych dla których znana jest liczba punktów rekrutacyjnych. Jeśli wartość ta jest niższa niż 10, to statystyki punktów rekrutacyjnych nie są obliczane.
+PRZ_PKT_D1 - pierwszy decyl liczby punktów rekrutacyjnych wśród przyjętych
+PRZ_PKT_Q1 - pierwszy kwartyl liczby punktów rekrutacyjnych wśród przyjętych
+PRZ_PKT_Q3 - trzeci kwartyl liczby punktów rekrutacyjnych wśród przyjętych
+PRZ_PKT_D9 - dziewiąty decyl liczby punktów rekrutacyjnych wśród przyjętych
+PRZ_PKT_MEA - średnia liczby punktów rekrutacyjnych wśród przyjętych
+Statystyki dla przedmiotów maturalnych. Nazwy zmiennych zaczynają się od "M_". Następny człon to nazwa przedmiotu (taka jak występuje w pliku z egzaminami). Potem występuje "_p" dla przedmiotów na poziomie podstawowym i "_r" dla przedmiotów na poziomie rozszerzonym. Ostatni człon oznacza parametr. Poniżej opisy zmiennych na przykładzie egzaminu z historii na poziomie podstawowym. 
+M_HISTORIA_p_PN - liczba przyjętych zdających dany egzamin maturalny
+M_HISTORIA_p_PPROC - procent przyjętych zdających dany egzamin maturalny
+M_HISTORIA_p_PSR - średni wynik z egzaminu wśród przyjętych 
+M_HISTORIA_p_PD1 - pierwszy decyl wyników z egzaminu wśród przyjętych 
+M_HISTORIA_p_PQ1 - pierwszy kwartyl wyników z egzaminu wśród przyjętych 
+M_HISTORIA_p_PQ3 - trzeci kwartyl wyników z egzaminu wśród przyjętych 
+M_HISTORIA_p_PD9 - dziewiąty decyl wyników z egzaminu wśród przyjętych 
+ 
