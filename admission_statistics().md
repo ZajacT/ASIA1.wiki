@@ -94,23 +94,27 @@ Wiersze odpowiadają kierunkom studiów (tak jak zostały zdefiniowane w zmienne
 * studia - kod kierunku studiów
 * LIM_OG - limit przyjęć
 * LIM_P - limit przyjęć w rekrutacji dla obywateli polskich
-LIM_C - limit przyjęć w rekrutacji dla cudzoziemców 
-MAXPKT - maksymalna możliwa do osiągnięcia liczba punktów rekrutacyjnych.
-NREJ - liczba kandydatów
-NZAK - liczba zakwalifikowanych
-NPRZ - liczba przyjętych
-PRZ_PKT_NNa - liczba przyjętych dla których znana jest liczba punktów rekrutacyjnych. Jeśli wartość ta jest niższa niż 10, to statystyki punktów rekrutacyjnych nie są obliczane.
-PRZ_PKT_D1 - pierwszy decyl liczby punktów rekrutacyjnych wśród przyjętych
-PRZ_PKT_Q1 - pierwszy kwartyl liczby punktów rekrutacyjnych wśród przyjętych
-PRZ_PKT_Q3 - trzeci kwartyl liczby punktów rekrutacyjnych wśród przyjętych
-PRZ_PKT_D9 - dziewiąty decyl liczby punktów rekrutacyjnych wśród przyjętych
-PRZ_PKT_MEA - średnia liczby punktów rekrutacyjnych wśród przyjętych
+* LIM_C - limit przyjęć w rekrutacji dla cudzoziemców 
+* MAXPKT - maksymalna możliwa do osiągnięcia liczba punktów rekrutacyjnych.
+* NREJ - liczba kandydatów
+* NZAK - liczba zakwalifikowanych
+* NPRZ - liczba przyjętych
+* PRZ_PKT_NNa - liczba przyjętych dla których znana jest liczba punktów rekrutacyjnych. Jeśli wartość ta jest niższa niż 10, to statystyki punktów rekrutacyjnych nie są obliczane.
+* PRZ_PKT_D1 - pierwszy decyl liczby punktów rekrutacyjnych wśród przyjętych
+* PRZ_PKT_Q1 - pierwszy kwartyl liczby punktów rekrutacyjnych wśród przyjętych
+* PRZ_PKT_Q3 - trzeci kwartyl liczby punktów rekrutacyjnych wśród przyjętych
+* PRZ_PKT_D9 - dziewiąty decyl liczby punktów rekrutacyjnych wśród przyjętych
+* PRZ_PKT_MEA - średnia liczby punktów rekrutacyjnych wśród przyjętych
+
 Statystyki dla przedmiotów maturalnych. Nazwy zmiennych zaczynają się od "M_". Następny człon to nazwa przedmiotu (taka jak występuje w pliku z egzaminami). Potem występuje "_p" dla przedmiotów na poziomie podstawowym i "_r" dla przedmiotów na poziomie rozszerzonym. Ostatni człon oznacza parametr. Poniżej opisy zmiennych na przykładzie egzaminu z historii na poziomie podstawowym. 
-M_HISTORIA_p_PN - liczba przyjętych zdających dany egzamin maturalny
-M_HISTORIA_p_PPROC - procent przyjętych zdających dany egzamin maturalny
-M_HISTORIA_p_PSR - średni wynik z egzaminu wśród przyjętych 
-M_HISTORIA_p_PD1 - pierwszy decyl wyników z egzaminu wśród przyjętych 
-M_HISTORIA_p_PQ1 - pierwszy kwartyl wyników z egzaminu wśród przyjętych 
-M_HISTORIA_p_PQ3 - trzeci kwartyl wyników z egzaminu wśród przyjętych 
-M_HISTORIA_p_PD9 - dziewiąty decyl wyników z egzaminu wśród przyjętych 
- 
+* M_HISTORIA_p_PN - liczba przyjętych zdających dany egzamin maturalny
+* M_HISTORIA_p_PPROC - procent przyjętych zdających dany egzamin maturalny
+* M_HISTORIA_p_PSR - średni wynik z egzaminu wśród przyjętych 
+* M_HISTORIA_p_PD1 - pierwszy decyl wyników z egzaminu wśród przyjętych 
+* M_HISTORIA_p_PQ1 - pierwszy kwartyl wyników z egzaminu wśród przyjętych 
+* M_HISTORIA_p_PQ3 - trzeci kwartyl wyników z egzaminu wśród przyjętych 
+* M_HISTORIA_p_PD9 - dziewiąty decyl wyników z egzaminu wśród przyjętych 
+
+* KM - liczba kandydatów na miejsce
+* ZK - odsetek zakwalifikowanych kandydatów
+* PZ - odsetek zakwalifikowanych, którzy podjęli studia.
