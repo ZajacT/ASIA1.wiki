@@ -1,6 +1,6 @@
 Funkcja wczytuje kolejne pliki z danymi. Następnie sprawdzana jest poprawność danych. W razie wykrycia błędów użytkownik może zdecydować czy wprowadzić automatyczne poprawki, czy zapisać pliki ze wskazaniem wierszy wymagających poprawy. Funkcja daje możliwość zmiany kodów studiów, np. w celu analizowania kilku tur rekrutacji (oryginalnie o osobnych kodach) łącznie. Istnieje także możliwość zastąpienia informacji o przyjęciach w pliku pochodzącym z IRK informacjami pochodzącymi z USOS. Wykorzystanie danych USOS jest zalecane w przypadku podejrzeń, że komisje rekrutacyjne nie aktualizowały danych o przyjęciach w tym osobach rezygnujących z podjęcia studiów w systemie IRK. Dodatkowe opcje wymagają przygotowania odpowiednich plików wsadowych.
 
-[Parametry funkcji](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#parametry-funkcji)
+[Argumenty funkcji](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#argumenty-funkcji)
 
 [Pliki wsadowe - wymagane zmienne](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#pliki-wsadowe---wymagane-zmienne)
 
@@ -8,9 +8,8 @@ Funkcja wczytuje kolejne pliki z danymi. Następnie sprawdzana jest poprawność
 
 [Plik wynikowy](https://github.com/ZajacT/ASIA1/wiki/prepare_regsitrations()#plik-wynikowy)
 
-# Parametry funkcji
+# Argumenty funkcji
 
-Parametry funkcji to:
 * registrations - ścieżka do pliku csv lub xlsx z danymi o rejestracjach
 * scores - ścieżka do pliku csv lub xlsx z danymi o wynikach (punktach) rekrutacyjnych
 * output - ścieżka do pliku w którym mają być zapisane wyniki (plik musi istnieć, zostanie nadpisany)
@@ -18,7 +17,7 @@ Parametry funkcji to:
 * (opcjonalnie) usosAdmission - ścieżka do pliku csv lub xlsx z danymi z USOS o przyjęciach
 * (opcjonalnie) recUsos - ścieżka do pliku csv lub xlsx ze słownikiem kierunków w danych USOS
 
-Przykładowe wywołanie funkcji z podaniem wszystkich parametrów (wszystkie pliki znajdują się katalogu roboczym):
+Przykładowe wywołanie funkcji z podaniem wszystkich argumentów (wszystkie pliki znajdują się katalogu roboczym):
 
 `prepare_registrations(registrations = "pr_zapisy.xlsx",
                       scores = "pr_wyniki.xlsx",
