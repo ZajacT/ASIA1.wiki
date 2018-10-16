@@ -53,7 +53,7 @@ Struktura pliku odpowiada strukturze pliku generowanego przez funkcję [prepare_
 - pesel
 - egzamin - nazwa egzaminu - tekst w postaci M_przedmiot, np. M_Matematyka. Nazwy egzaminów nie rozpoczynające się od "M_" nie zostaną uwzględnione w obliczeniach.
 - wynik_p - wynik z egzaminu na poziomie podstawowym 
-
+- wynik_r - wynik z egzaminu na poziomie rozszerzonym 
 Struktura pliku odpowiada strukturze pliku, który można pobrać z systemu IRK.
 
 ### limits - plik z danymi o limitach przyjęć
